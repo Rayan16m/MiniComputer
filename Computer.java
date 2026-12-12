@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.minicomputer;
-
+import java.util.ArrayList;
 /**
  *
  * @author Mtech
@@ -14,7 +14,8 @@ public class Computer {
     private RAM ram;
     private Storage storage;
     private boolean powerOn;
-
+    private ArrayList<Connectable> devices = new ArrayList<>();
+    
     public Computer(String computerName, CPU cpu, RAM ram, Storage storage) {
 
         this.computerName = computerName;
@@ -88,5 +89,60 @@ public class Computer {
         return storage;
     }
     
-    
+        public void connectDevice(Connectable device) {
+    if (!devices.contains(device)) {
+        devices.add(device);
+        device.connect();
+    } else {
+        System.out.println("Device is already connected");
+    }
+}
+        
+        
+        public void disconnectDevice(Connectable device) {
+    if (devices.contains(device)) {
+        device.disconnect();
+        devices.remove(device);
+    } else {
+        System.out.println("Device is not connected");
+    }
+}
+        
+        public void displayConnectedDevices() {
+    if (devices.isEmpty()) {
+        System.out.println("No devices connected");
+    } else {
+        System.out.println("Connected Devices:");
+        for (Connectable device : devices) {
+            device.displayConnectionStatus();
+        }
+    }
+}
+        public void replaceCPU(CPU newCPU) {
+    if (!powerOn) {
+        cpu = newCPU;
+        System.out.println("CPU replaced successfully");
+    } else {
+        System.out.println("Turn off the computer first");
+    }
+}
+
+        public void replaceRAM(RAM newRAM) {
+    if (!powerOn) {
+        ram = newRAM;
+        System.out.println("RAM replaced successfully");
+    } else {
+        System.out.println("Turn off the computer first");
+    }
+}
+
+        public void replaceStorage(Storage newStorage) {
+    if (!powerOn) {
+        storage = newStorage;
+        System.out.println("Storage replaced successfully");
+    } else {
+        System.out.println("Turn off the computer first");
+    }
+}
+        
 }

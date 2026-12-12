@@ -8,8 +8,8 @@ package com.mycompany.minicomputer;
  *
  * @author Mtech
  */
-public class Storage {
- 
+public abstract class Storage {
+
     private String deviceName;
     private double totalCapacity;
     private double usedCapacity;
@@ -25,6 +25,12 @@ public class Storage {
         this.usedCapacity = 0;
     }
 
+    
+    public abstract void readData();
+
+    public abstract void writeData(double amount);
+
+  
     public void storeData(double amount) {
 
         if (amount <= 0) {
@@ -77,6 +83,5 @@ public class Storage {
         return usedCapacity;
     }
 }
-    
     
 
